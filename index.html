@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Picks</title>
+<meta name="claude:search" content="A phone app for an NHL and NBA prediction model. It shows tonight's picks with the model's win chances next to the sportsbooks', recent results, a running scoreboard of model against sportsbooks, and logged bets. Dark red and gold, with a bottom tab bar like a sports app.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#280300">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Picks">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Oswald:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#280300;--bg2:#831100;--card:rgba(29,4,1,.78);--card2:rgba(255,255,255,.06);--line:rgba(255,255,255,.1);
+--ink:#eef0f3;--muted:#b3b9c3;--gold:#f3d36b;--goldbg:#3b3214;--win:#48d751;--loss:#ff6a45;--home:#e0442a;--away:#3a88fe;
+--h:"Russo One",Impact,system-ui,sans-serif;--b:Oswald,"Arial Narrow",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 16px/1.45 var(--b);overflow-x:clip;
+background:linear-gradient(187deg,var(--bg) 0%,#4a0800 55%,var(--bg2) 120%) fixed;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;padding:calc(env(safe-area-inset-top) + 10px) 18px 10px;display:flex;align-items:center;gap:10px;
+background:rgba(23,4,2,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font:400 26px/1 var(--h);letter-spacing:.5px}
+.brand span{color:var(--gold)}
+.upd{margin-inline-start:auto;font-size:13px;color:var(--muted);text-align:end;line-height:1.25}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--win);margin-inline-end:5px;vertical-align:1px}
+.dot.bad{background:var(--loss)}
+main{max-width:640px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bottom) + 92px)}
+h1{font:400 30px/1.05 var(--h);margin:6px 4px 4px}
+.sub{color:var(--muted);margin:0 4px 14px;font-size:15px}
+h2{font:400 19px/1.1 var(--h);margin:22px 4px 10px;color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;margin-bottom:12px;
+box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.top{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.lg{font:500 12px/1 var(--b);letter-spacing:.6px;padding:5px 8px;border-radius:7px;background:var(--card2);color:var(--ink)}
+.lg.nhl{background:#14304f}.lg.nba{background:#4d2410}
+.top .t{margin-inline-start:auto}
+.teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;margin:10px 0 8px}
+.tm{display:flex;flex-direction:column}
+.tm.h{align-items:flex-end;text-align:end}
+.ab{font:400 34px/1 var(--h)}
+.tm.a .ab{color:#9cc4ff}.tm.h .ab{color:#ff9d8a}
+.sc{font:500 15px/1.3 var(--b);color:var(--muted)}
+.sc b{font:400 22px/1.2 var(--h);color:var(--ink)}
+.at{font:400 15px var(--b);color:var(--muted);padding:0 10px}
+.bars{display:grid;gap:7px;margin:6px 0 4px}
+.bar{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.track{position:relative;height:26px;border-radius:9px;overflow:hidden;display:flex;background:#000}
+.track i{display:flex;align-items:center;font:600 13px/1 var(--b);color:#fff;font-style:normal;padding:0 8px;white-space:nowrap}
+.track .aw{background:linear-gradient(90deg,#1c4fa8,var(--away))}
+.track .hm{background:linear-gradient(90deg,#b51a00,var(--home));justify-content:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:14px;padding:5px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.chip.g{background:var(--goldbg);border-color:#6b5520;color:var(--gold)}
+.chip.w{color:var(--win);border-color:rgba(72,215,81,.35)}
+.chip.l{color:var(--loss);border-color:rgba(255,106,69,.35)}
+.note{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.35}
+.note b{color:var(--ink);font-weight:500}
+.final{display:flex;align-items:baseline;justify-content:space-between;margin:10px 0 6px}
+.final .ab{font-size:28px}
+.final .n{font:400 34px/1 var(--h)}
+.won .n,.won .ab{color:var(--ink)}.lost .n,.lost .ab{color:#8f8f96}
+.guess{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.guess div{border-radius:12px;padding:8px 10px;background:var(--card2);border:1px solid transparent;font-size:14px;color:var(--muted);display:flex;flex-direction:column}
+.guess b{font:400 20px/1.25 var(--h);color:var(--ink)}
+.guess .best{border-color:#7a5a1c;background:var(--goldbg)}.guess .best b{color:var(--gold)}
+.board{display:block;text-decoration:none;color:var(--ink);background:linear-gradient(160deg,#5b3d0c,#24150a);border:1px solid #7a5a1c;border-radius:20px;padding:12px 16px;margin:4px 0 12px}
+.board .bl{font-size:14px;color:#e8d6a4;text-align:center}
+.board .bs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:4px 0}
+.board .bs div{display:flex;flex-direction:column;align-items:center}
+.board .bs span{font-size:14px;color:#e8d6a4}
+.board b{font:400 44px/1.05 var(--h);color:var(--gold)}
+.board i{font-style:normal;color:#e8d6a4}
+.guess strong{font:400 17px/1.3 var(--h);color:var(--ink);margin-top:2px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.pk{background:var(--card2);border-radius:12px;padding:8px 10px;font-size:14px;color:var(--muted)}
+.pk b{display:block;font:500 16px/1.3 var(--b);color:var(--ink)}
+.ok{color:var(--win)}.no{color:var(--loss)}
+.seg{display:flex;background:rgba(0,0,0,.35);border-radius:12px;padding:4px;gap:4px;margin:4px 0 12px}
+.seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;color:var(--muted);font:500 16px var(--b);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--goldbg);color:var(--gold)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:12px}
+.side{border-radius:18px;padding:14px;text-align:center}
+.side.m{background:linear-gradient(160deg,#5b3d0c,#2a1a05);border:1px solid #7a5a1c}
+.side.k{background:var(--card);border:1px solid var(--line)}
+.side .lab{font:500 15px var(--b);color:var(--muted)}
+.side .big{font:400 46px/1.05 var(--h)}
+.side .lab2{font-size:13px;color:var(--muted)}
+.side.m .big{color:var(--gold)}
+.lead{font:400 22px/1.15 var(--h);margin:2px 4px 12px}
+.rows{display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:16px}
+.row span{color:var(--muted)}
+.row b{font:400 18px var(--h)}
+.meter{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin:4px 0 10px}
+.meter i{display:block;height:100%;background:var(--gold)}
+.money{font:400 50px/1 var(--h);margin:4px 0}
+.empty{text-align:center;color:var(--muted);padding:36px 16px}
+.empty b{display:block;font:400 22px var(--h);color:var(--ink);margin-bottom:6px}
+nav{position:fixed;inset-inline:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);
+padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);background:rgba(23,4,2,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+nav a[hidden]{display:none}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:50px;justify-content:center;color:var(--muted);text-decoration:none;font:500 13px var(--b);border-radius:12px}
+nav a svg{width:24px;height:24px}
+nav a[aria-current=page]{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.small{font-size:13px;color:var(--muted);margin:10px 4px}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header><div class="brand">PICKS<span>HUT</span></div><div class="upd" id="upd">Loading…</div></header>
+<main id="view"><div class="empty"><b>Loading picks</b>One moment.</div></main>
+<nav>
+<a href="#tonight" data-t="tonight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tonight</a>
+<a href="#results" data-t="results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>Results</a>
+<a href="#record" data-t="record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Model vs books</a>
+<a href="#bets" data-t="bets" id="betsTab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>My bets</a>
+</nav>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TZ = "America/Toronto";
+const when = iso => new Date(/T\d\d:\d\dZ$/.test(iso) ? iso.replace("Z", ":00Z") : iso);
+const day = iso => when(iso).toLocaleDateString("en-CA", {weekday: "short", month: "short", day: "numeric", timeZone: TZ});
+const time = iso => when(iso).toLocaleTimeString("en-CA", {hour: "numeric", minute: "2-digit", timeZone: TZ}).replace(" a.m.", " AM").replace(" p.m.", " PM");
+const pct = p => Math.round(p * 100);
+const pts = x => String(Math.round(x * 10) / 10);
+const money = x => (x < 0 ? "-$" : "+$") + Math.abs(x).toFixed(2);
+let D = null, league = "all";
+
+function bars(g) {
+  const row = (label, p) => {
+    const h = pct(p), a = 100 - h;
+    return `<div class="bar">${label}<div class="track" role="img" aria-label="${esc(label)}: ${esc(g.away)} ${a}%, ${esc(g.home)} ${h}%">
+      <i class="aw" style="width:${a}%">${a >= 18 ? a + "%" : ""}</i><i class="hm" style="width:${h}%">${h >= 18 ? h + "%" : ""}</i></div></div>`;
+  };
+  return `<div class="bars">${row("Model", g.model_home)}${row("Books", g.book_home)}</div>`;
+}
+
+function pickCard(g) {
+  const fav = g.model_home >= .5 ? g.home : g.away;
+  const gap = Math.round((g.model_home - g.book_home) * 100);
+  const chips = [];
+  if (Math.abs(gap) >= 5) chips.push(`<span class="chip g">Model likes ${esc(gap > 0 ? g.home : g.away)} ${Math.abs(gap)} pts more than the books</span>`);
+  if (g.total_lean) chips.push(`<span class="chip">Total ${g.model_total} vs ${g.book_total}: ${esc(g.total_lean)}</span>`);
+  if (g.spread) chips.push(`<span class="chip">Spread: ${esc(g.spread)}</span>`);
+  const notes = [];
+  if (g.goalies) notes.push(`<b>Goalies:</b> ${esc(g.goalies.away.name || "?")} <span>(${esc(g.goalies.away.status || "?")})</span> vs ${esc(g.goalies.home.name || "?")} <span>(${esc(g.goalies.home.status || "?")})</span>`);
+  for (const [k, lab] of [["out", "Out"], ["unsure", "Unsure"]]) if (g[k]) for (const s of ["away", "home"]) if (g[k][s]) notes.push(`<b>${esc(g[s])} ${lab.toLowerCase()}:</b> ${esc(g[k][s])}`);
+  return `<article class="card">
+    <div class="top"><span class="lg ${esc(g.league)}">${esc(g.league.toUpperCase())}</span><span>Model picks <b style="color:var(--ink)">${esc(fav)}</b></span><span class="t">${esc(day(g.start))}, ${esc(time(g.start))}</span></div>
+    <div class="teams"><div class="tm a"><span class="ab">${esc(g.away)}</span><span class="sc">predicted <b>${g.model_score[1]}</b></span></div><span class="at">@</span>
+    <div class="tm h"><span class="ab">${esc(g.home)}</span><span class="sc">predicted <b>${g.model_score[0]}</b></span></div></div>
+    ${bars(g)}
+    ${chips.length ? `<div class="chips">${chips.join("")}</div>` : ""}
+    ${notes.length ? `<div class="note">${notes.join("<br>")}</div>` : ""}
+  </article>`;
+}
+
+function banner(k) {
+  const v = D.versus[k];
+  if (!v) return "";
+  const lead = v.model_points > v.book_points ? "Model leads" : v.model_points < v.book_points ? "Books lead" : "Tied";
+  const per = k === "all" ? ["nhl", "nba"].filter(l => D.versus[l]).map(l => `${l.toUpperCase()}: model ${pts(D.versus[l].model_points)}, books ${pts(D.versus[l].book_points)}`).join(" · ") : "";
+  return `<a class="board" href="#record"><div class="bl">Total points, ${k === "all" ? "all games" : k.toUpperCase()} (${v.games} games)</div>
+    <div class="bs"><div><span>Model</span><b>${pts(v.model_points)}</b></div><i>vs</i><div><span>Books</span><b>${pts(v.book_points)}</b></div></div>
+    <div class="bl">${lead}${per ? " · " + per : ""}</div></a>`;
+}
+
+function tonight() {
+  const t = D.tonight;
+  const v = D.versus.all;
+  let h = banner("all") + `<h1>Tonight's picks</h1><p class="sub">${t.length ? `${t.length} games locked in. Blue is the away team, red the home team.` : "Research only, not advice."}</p>`;
+  if (!t.length) h += `<div class="card empty"><b>No picks yet</b>Picks lock up to 9 hours before each game, so tonight's games show up from about 10 AM.</div>`;
+  h += t.map(pickCard).join("");
+  if (v) h += `<p class="small">So far: the model picked ${v.model_right} of ${v.games} winners right, the books ${v.book_right}. Research only, not advice.</p>`;
+  return h;
+}
+
+function resultCard(g) {
+  const [hs, as] = g.final, homeWon = g.home_won;
+  const mPick = g.model_home >= .5 ? g.home : g.away, bPick = g.book_home >= .5 ? g.home : g.away;
+  const mOk = (g.model_home >= .5) === homeWon, bOk = (g.book_home >= .5) === homeWon;
+  const res = r => r === "won" ? ["w", "right"] : r === "lost" ? ["l", "wrong"] : ["", "on the line"];
+  const chips = [];
+  const unit = g.league === "nhl" ? "goals" : "points";
+  const guess = s => s ? (s[0] > s[1] ? `${esc(g.home)} ${s[0]}-${s[1]}` : `${esc(g.away)} ${s[1]}-${s[0]}`) : "";
+  const better = g.model_points > g.book_points ? "m" : g.model_points < g.book_points ? "b" : "";
+  const guesses = g.model_guess ? `<div class="guess">
+      <div class="${better === "m" ? "best" : ""}"><span>Model guessed</span><b>${guess(g.model_guess)}</b><span>off by ${g.model_miss} ${unit}</span><strong>${pts(g.model_points)} pts</strong></div>
+      <div class="${better === "b" ? "best" : ""}"><span>Books guessed</span><b>${guess(g.book_guess)}</b><span>off by ${g.book_miss} ${unit}</span><strong>${pts(g.book_points)} pts</strong></div></div>
+      <p class="small" style="margin:6px 2px 0">${better === "m" ? "The model won this game on points." : better === "b" ? "The books won this game on points." : "Even on points."}</p>` : "";
+  if (g.total_result) { const [c, w] = res(g.total_result); chips.push(`<span class="chip ${c}">${esc(g.total_lean)} ${g.book_total}: ${w}</span>`); }
+  if (g.spread_result) { const [c, w] = res(g.spread_result); chips.push(`<span class="chip ${c}">${esc(g.spread)}: ${w}</span>`); }
+  return `<article class="card">
+    <div class="top"><span class="lg ${esc(g.league)}">${esc(g.league.toUpperCase())}</span><span>Final</span><span class="t">${esc(day(g.start))}</span></div>
+    <div class="final"><div class="${homeWon ? "lost" : "won"}"><span class="ab">${esc(g.away)}</span> <span class="n">${as}</span></div>
+    <div class="${homeWon ? "won" : "lost"}"><span class="n">${hs}</span> <span class="ab">${esc(g.home)}</span></div></div>
+    <div class="who"><div class="pk">Model picked<b class="${mOk ? "ok" : "no"}">${esc(mPick)} ${mOk ? "✓ right" : "✗ wrong"}</b></div>
+    <div class="pk">Books picked<b class="${bOk ? "ok" : "no"}">${esc(bPick)} ${bOk ? "✓ right" : "✗ wrong"}</b></div></div>
+    ${guesses}
+    ${chips.length ? `<div class="chips">${chips.join("")}</div>` : ""}
+  </article>`;
+}
+
+function results() {
+  const r = D.results;
+  let h = `<h1>Results</h1><p class="sub">The last few days, newest first. Each side gets up to 20 points a game: 10 for the right winner and up to 10 for guessing the score.</p>`;
+  if (!r.length) h += `<div class="card empty"><b>No results yet</b>Finished games show up here the next morning.</div>`;
+  return h + r.map(resultCard).join("");
+}
+
+function record() {
+  const v = D.versus[league];
+  let h = `<h1>Model vs books</h1><p class="sub">How the model's picks did against what the betting apps thought, from the same moment.</p>
+    <div class="seg" role="group" aria-label="League">${[["all", "All"], ["nhl", "NHL"], ["nba", "NBA"]].map(([k, l]) =>
+      `<button type="button" data-l="${k}" aria-pressed="${k === league}">${l}</button>`).join("")}</div>`;
+  if (!v) return h + `<div class="card empty"><b>No games yet</b>The scoreboard starts after the first finished game.</div>`;
+  const lead = "Where the points come from";
+  h += banner(league) + `<p class="lead">${lead}</p>
+    <div class="vs"><div class="side m"><div class="lab">Model</div><div class="big">${v.model_right}</div><div class="lab2">right winners of ${v.games}</div></div>
+    <div class="side k"><div class="lab">Books</div><div class="big">${v.book_right}</div><div class="lab2">right winners of ${v.games}</div></div></div>
+    <div class="card"><div class="rows">
+      ${league === "all" ? "" : `<div class="row"><span>Model's guesses were off by, on average</span><b>${v.model_miss} ${league === "nhl" ? "goals" : "pts"}</b></div>
+      <div class="row"><span>Books' guesses were off by, on average</span><b>${v.book_miss} ${league === "nhl" ? "goals" : "pts"}</b></div>`}
+      <div class="row"><span>Model's score guess was closer</span><b>${v.model_closer} of ${v.games} games</b></div>
+      <div class="row"><span>Books' score guess was closer</span><b>${v.book_closer ?? v.games - v.model_closer} of ${v.games} games</b></div>
+      <div class="row"><span>Same distance off</span><b>${v.games - v.model_closer - (v.book_closer ?? v.games - v.model_closer)} games</b></div></div>
+      <div class="meter" style="margin-top:12px"><i style="width:${Math.round(100 * v.model_closer / v.games)}%"></i></div>
+      <div class="note">"Off by" adds up how far each guess was from both teams' real scores, so lower is better. ${esc(D.past_seasons)} Under a few hundred games, who leads is mostly luck.</div></div>`;
+  const rec = (t, r) => {
+    const n = r.won + r.lost, p = n ? Math.round(100 * r.won / n) : 0;
+    return `<div class="row"><span>${t}</span><b>${r.won}-${r.lost}${r.push ? "-" + r.push : ""}${n ? ` (${p}%)` : ""}</b></div>`;
+  };
+  h += `<h2>How points work</h2><div class="card"><div class="rows" style="gap:4px">
+      <div class="row"><span>Right winner</span><b>10</b></div>
+      <div class="row"><span>Score guess, perfect</span><b>10</b></div>
+      <div class="row"><span>Each goal off (NHL), or each 5 points off (NBA)</span><b>-1</b></div></div>
+      <div class="note">Both sides get the same rules, so at most 20 a game, and the score part never goes below 0. <b>Example:</b> the Leafs beat the Bruins 5-2. The model guessed Leafs 4-2: right winner (10), off by 1 goal (9), so 19 points. The books guessed Bruins 3-2: wrong winner (0), off by 4 goals (3 for the Leafs, 1 for the Bruins), so 6 points.</div></div>`;
+  h += `<h2>Model's record, all games</h2><div class="card"><div class="rows">${rec("Winners", D.records.winners)}${rec("Over/unders", D.records.over_under)}${rec("Spreads and puck lines", D.records.spread)}</div>
+    <div class="note">About 52.4% is needed to break even at usual prices.</div></div>
+    <p class="small">Some NHL team stats come from MoneyPuck.com. Game data from ESPN and the NHL.</p>`;
+  return h;
+}
+
+function betRow(b) {
+  const st = b.status === "open" ? "" : b.status === "won" ? "w" : b.status === "lost" ? "l" : "";
+  return `<article class="card"><div class="top"><span class="lg ${esc(b.league)}">${esc(b.league.toUpperCase())}</span><span>${esc(b.game)}</span><span class="t">${esc(b.day)}</span></div>
+    <div class="row" style="margin-top:10px"><span style="color:var(--ink);font-size:18px">${esc(b.bet)} <span style="color:var(--muted)">at ${esc(b.odds)}</span></span><b>$${(b.stake ?? 0).toFixed(2)}</b></div>
+    <div class="chips"><span class="chip ${st}">${b.status === "open" ? "Waiting for the game" : esc(b.status[0].toUpperCase() + b.status.slice(1)) + (b.profit != null ? " " + money(b.profit) : "")}</span>${b.final ? `<span class="chip">${esc(b.final)}</span>` : ""}</div></article>`;
+}
+
+function betsView() {
+  const B = D.bets;
+  let h = `<h1>My bets</h1><p class="sub">Only bets you logged yourself. Nothing here places a bet.</p>`;
+  h += `<div class="card"><div class="lab2" style="color:var(--muted)">Profit on settled bets</div><div class="money ${B.profit < 0 ? "no" : "ok"}">${B.count ? money(B.profit) : "$0.00"}</div>
+    <div class="note">${B.count} settled, ${B.open.length} waiting. To log a bet, open the GitHub app, go to this project's Issues, tap +, and pick "Log a bet".</div></div>`;
+  if (B.open.length) h += `<h2>Waiting</h2>` + B.open.map(betRow).join("");
+  if (B.settled.length) h += `<h2>Settled</h2>` + B.settled.map(betRow).join("");
+  return h;
+}
+
+const VIEWS = {tonight, results, record, bets: betsView};
+function show() {
+  const hasBets = !D || !!D.bets;  // the public copy leaves your bets out
+  $("betsTab").hidden = !hasBets;
+  document.querySelector("nav").style.gridTemplateColumns = `repeat(${hasBets ? 4 : 3},1fr)`;
+  let t = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "tonight";
+  if (t === "bets" && !hasBets) t = "tonight";
+  for (const a of document.querySelectorAll("nav a")) {
+    if (a.dataset.t === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  }
+  if (!D) return;
+  $("view").innerHTML = VIEWS[t]();
+  for (const b of document.querySelectorAll(".seg button")) b.onclick = () => { league = b.dataset.l; show(); };
+}
+
+async function load() {
+  try {
+    const r = await fetch("data.json?" + Date.now(), {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    D = await r.json();
+        $("upd").innerHTML = `<span class="dot ${D.data_ok ? "" : "bad"}"></span>Updated ${esc(time(D.updated))}<br>${esc(day(D.updated))}`;
+    show();
+  } catch (e) {
+    if (!D) $("view").innerHTML = `<div class="empty"><b>Couldn't load the picks</b>Check your connection and open the app again.</div>`;
+  }
+}
+addEventListener("hashchange", () => { show(); scrollTo(0, 0); });
+document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && load());
+show();
+load();
+setInterval(load, 5 * 60 * 1000);
+}
+</script>
+</body>
+</html>
